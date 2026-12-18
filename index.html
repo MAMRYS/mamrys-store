@@ -3221,6 +3221,11 @@
         scroll-snap-type: x proximity;
         scrollbar-width: thin;
       }
+
+      .icw{position:relative;display:inline-block}
+      .pbadge{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#f59e0b;color:#111;font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:2px 7px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+      .ptag{margin-top:4px;font-weight:800;font-size:13px;color:#f59e0b}
+      .ptag.free{color:#22c55e;font-weight:700}
       .tile {
         flex: 0 0 auto;
         width: 140px;
@@ -4225,7 +4230,7 @@
       };
       const devLine = (a) => esc(S.devs[a.developer_id] || "") + certBadge(a.developer_id);
       function tile(a) {
-        return `<a class="tile" href="#/app/${a.id}">${appIcon(a, "t")}<div class="tn">${esc(a.name)}</div><div class="tm">${devLine(a)}</div><div class="tr">${rateTxt(a) || fmt(a.size_mb)}</div></a>`;
+        return `<a class="tile" href="#/app/${a.id}"><div class="icw">${appIcon(a, "t")}${+a.price > 0 ? '<span class="pbadge">PAYANT</span>' : ""}</div><div class="tn">${esc(a.name)}</div><div class="tm">${devLine(a)}</div><div class="tr">${rateTxt(a) || fmt(a.size_mb)}</div>${+a.price > 0 ? `<div class="ptag">${priceTxt(a)}</div>` : '<div class="ptag free">Gratuit</div>'}</a>`;
       }
       function acard(a) {
         return tile(a);
@@ -6202,7 +6207,7 @@
         const f = e.target;
         const paid = f.t.value === "paid";
         if (paid && !(+f.p.value > 0)) return toast("Indique un prix", "err");
-        const { error } = await db
+        const { data, error } = await db
           .from("apps")
           .update({
             price: paid ? +f.p.value : 0,
@@ -6211,8 +6216,13 @@
             pay_details: f.dt.value,
             pay_instructions: f.in.value,
           })
-          .eq("id", id);
-        error ? toast(error.message, "err") : toast("Prix enregistré", "ok");
+          .eq("id", id)
+          .select("id,price");
+        if (error) return toast("Prix non enregistré : " + error.message, "err");
+        if (!data || !data.length) return toast("Prix non enregistré : droits manquants dans la base (SQL à ajouter)", "err");
+        toast("Prix enregistré : " + (+data[0].price > 0 ? (+data[0].price).toLocaleString("fr-FR") + " " + f.cur.value : "Gratuite"), "ok");
+        window._payApp = Object.assign({}, window._payApp, { price: data[0].price, currency: f.cur.value });
+        if (typeof prevPay === "function") prevPay();
       }
       async function setAccess(id, st, appId) {
         const { error } = await db
@@ -8172,16 +8182,12 @@
       }
 
       /* --- Envoi et réponse en direct --- */
-      const MODELS = [
-        ["openai", "GPT (OpenAI)", "GPT", "Polyvalent, précis, le plus fiable"],
-        ["openai-fast", "GPT rapide", "GPT rapide", "Réponses très rapides"],
-        ["deepseek", "DeepSeek", "DeepSeek", "Raisonnement et code"],
-        ["kimi", "Kimi", "Kimi", "Longs textes et documents"],
-      ];
-      AI.model = LS.get("mamrys_model", "openai");
-      if (!MODELS.some((m) => m[0] === AI.model)) AI.model = "openai";
+      const MODELS = [["openai", "Mamrys AI", "Mamrys AI", "Assistant intelligent"]];
+      AI.model = "openai";
+      try { LS.set("mamrys_model", "openai"); } catch (e) {}
       const modelInfo = (id) => MODELS.find((m) => m[0] === id) || MODELS[0];
-      const modelSel = () =>
+      const modelSel = () => "";
+      const modelSelOld = () =>
         `<div class="mpick"><button type="button" class="mbtn" onclick="toggleModels(event)" aria-haspopup="true" aria-label="Choisir le modèle">${I("sparkles", 15)}<span>${esc(modelInfo(AI.model)[2])}</span>${I("chevD", 14)}</button><div class="mmenu" id="mmenu" hidden>${MODELS.map(
           (m) => `<button type="button" class="${m[0] === AI.model ? "on" : ""}" onclick="setModel('${m[0]}')"><b>${esc(m[1])}</b><span>${esc(m[3])}</span></button>`
         ).join("")}</div></div>`;
