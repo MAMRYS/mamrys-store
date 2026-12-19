@@ -4153,6 +4153,7 @@
         const st = DLS[a.id] || {};
         if (st.busy) return st.pct != null ? st.pct + " %" : "Téléchargement…";
         const ok = hasAccess(a);
+        if (webAppOf(a) && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return ok ? "Ouvrir" : priceTxt(a);
         if (ok && dlDone().has(a.id))
           return hasUpdate(a) ? "Mettre à jour" : "Ouvrir";
         return +a.price > 0 && !ok ? priceTxt(a) : "Télécharger";
@@ -5243,6 +5244,12 @@
         });
         seen.forEach(paintDl);
       }
+      // Applications qui s'ouvrent directement sur ordinateur (version web)
+      const WEBAPPS = [{ re: /dravex/i, url: "/dravex/" }];
+      function webAppOf(a) {
+        const w = WEBAPPS.find((x) => x.re.test(a.name || ""));
+        return w ? w.url : "";
+      }
       async function dl(id, force) {
         const a = await getApp(id);
         if (!a) return;
@@ -5255,6 +5262,14 @@
         }
         if (!a.file_url)
           return toast("Fichier indisponible pour cette app", "err");
+        const web = webAppOf(a);
+        if (web && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.open(web, "_blank", "noopener");
+          try {
+            await db.from("downloads").insert([{ user_id: S.me.id, app_id: id, version: a.version || null }]);
+          } catch (e) {}
+          return toast("Ouverture de " + a.name + " sur ton ordinateur", "ok");
+        }
         const st = DLS[id] || (DLS[id] = {});
         if (st.busy) return;
         if (!force && dlDone().has(id) && !hasUpdate(a)) return openSheet(id);
