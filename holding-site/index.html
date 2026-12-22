@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Holding Mamrys Company</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--tx:#101426;--mu:#667085;--ac:#0a66ff;--bd:#e4e7ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#171b30;--tx:#eef0f8;--mu:#98a2b3;--bd:#2a3050}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button.on,.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+main{padding:0 16px 40px;max-width:1100px;margin:auto}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;overflow-wrap:anywhere}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.mu{color:var(--mu);font-size:13px}h2{font-size:18px;margin:20px 0 10px}
+form{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:360px;margin:32px auto;display:grid;gap:10px}
+input{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
+iframe{width:100%;height:78vh;border:1px solid var(--bd);border-radius:14px;background:#fff}
+.err{color:#d92d20}
+</style>
+</head>
+<body>
+<header><b>Holding Mamrys Company</b><button id="out" hidden>Quitter</button></header>
+<nav id="nav" hidden></nav>
+<main id="app">Chargement…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const shop = supabase.createClient("https://dlhwyciehpcxdsmnthrd.supabase.co", "sb_publishable_6_eahdt0Wq2Bu6bQlf_T2g_L0C-HY7I", {auth:{storageKey:"holding-shop"}});
+const store = supabase.createClient("https://ltsevmftlzuxhjbtroia.supabase.co", "sb_publishable_YkyS5odkLYhAvnY9w30rZA_yQk0X9zo", {auth:{storageKey:"holding-store"}});
+const URLS = {
+  "Mamrys Store": "https://mamrys-store.mamrysmsk.workers.dev/",
+  "Mamrys Shop": "https://mamrys-shop-web.mamrysmsk.workers.dev/app/",
+  "Dravex AI": "https://dravex-ai.mamrysmsk.workers.dev/app/"
+};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = u => /^https:\/\//.test(u || "") ? `<img src="${esc(u)}" alt="" loading="lazy">` : "";
+const fcfa = n => n == null ? "" : Number(n).toLocaleString("fr-FR") + " FCFA";
+const card = (pic, title, ...lines) => `<div class="card">${img(pic)}<b>${esc(title)}</b>${lines.filter(Boolean).map(l => `<div class="mu">${esc(l)}</div>`).join("")}</div>`;
+const section = (title, cards) => `<h2>${esc(title)} (${cards.length})</h2>` + (cards.length ? `<div class="grid">${cards.join("")}</div>` : `<p class="mu">Rien pour le moment.</p>`);
+const openBtn = name => `<p><button class="pri" data-open="${esc(name)}">Entrer dans l'application</button> <a class="btn" href="${URLS[name]}" target="_blank" rel="noopener">Plein écran</a></p><div id="frame"></div>`;
+async function rows(client, table, order) {
+  let q = client.from(table).select("*").limit(1000);
+  if (order) q = q.order(order, {ascending:false});
+  const {data, error} = await q;
+  if (error) throw new Error(table + " : " + error.message);
+  return data || [];
+}
+
+const PAGES = {
+  async "Accueil"() {
+    return `<h2>Vos applications</h2><div class="grid">` + Object.keys(URLS).map(n => `<button class="card" data-page="${n}"><b>${n}</b></button>`).join("") + `</div><h2>Projets en préparation</h2><div class="grid">${card("", "ASLARE", "Jeu vidéo")}${card("", "OTHERLIFE", "Jeu vidéo")}</div>`;
+  },
+  async "Mamrys Store"() {
+    const apps = await rows(store, "apps", "created_at");
+    const {data:{session}} = await store.auth.getSession();
+    const login = session ? "" : `<form id="storeLogin"><b>Voir aussi les apps non publiées</b><input name="u" placeholder="Identifiant Mamrys Store" required><input name="p" type="password" placeholder="Mot de passe" required><button class="pri">Connecter le Store</button><div class="err"></div></form>`;
+    return openBtn("Mamrys Store") + section("Applications dans le Store", apps.map(a => card(a.icon_url, a.name, a.status, a.version && "Version " + a.version, a.price ? fcfa(a.price) : "Gratuit", a.description))) + login + `<p class="mu">Mamrys AI se trouve dans Mamrys Store.</p>`;
+  },
+  async "Mamrys Shop"() {
+    const [p, u, o] = await Promise.all([rows(shop, "products", "cree_le"), rows(shop, "users", "cree_le"), rows(shop, "orders", "cree_le")]);
+    const nom = Object.fromEntries(u.map(x => [x.id, x.nom_boutique || x.nom_complet]));
+    return openBtn("Mamrys Shop")
+      + section("Produits", p.map(x => card(x.photo1_url, x.nom, fcfa(x.prix), "Stock : " + x.quantite_stock, "Vendeur : " + (nom[x.vendeur_id] || "?"), x.statut)))
+      + section("Commandes", o.map(x => card("", fcfa(x.sous_total), x.statut, "Client : " + (nom[x.acheteur_id] || "?"), new Date(x.cree_le).toLocaleDateString("fr-FR"))))
+      + section("Utilisateurs", u.map(x => card(x.photo_profil_url, x.nom_complet, x.nom_boutique, x.telephone, (x.roles || []).join(", "))));
+  },
+  async "Dravex AI"() {
+    const r = await shop.rpc("dravex_admin_liste");
+    if (r.error) throw r.error;
+    return openBtn("Dravex AI")
+      + section("Paiements", (r.data || []).map(x => card("", x.username, x.plan, fcfa(x.montant_fcfa), x.moyen, x.statut)));
+  }
+};
+
+let current = "Accueil", turn = 0;
+async function show(name) {
+  current = name; const t = ++turn;
+  $("#nav").innerHTML = Object.keys(PAGES).map(n => `<button data-page="${n}" class="${n === name ? "on" : ""}">${n}</button>`).join("");
+  $("#app").innerHTML = "Chargement…";
+  let html;
+  try { html = await PAGES[name](); }
+  catch (e) { html = (URLS[name] ? openBtn(name) : "") + `<p class="err">Données illisibles : ${esc(e.message)}</p>`; }
+  if (t === turn) $("#app").innerHTML = html;
+}
+
+function loginScreen(msg) {
+  $("#nav").hidden = $("#out").hidden = true;
+  $("#app").innerHTML = `<form id="login"><b>Accès privé</b><span class="mu">Compte administrateur de Mamrys Shop</span><input name="e" type="email" placeholder="E-mail" autocomplete="username" required><input name="p" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="pri">Entrer</button><div class="err">${esc(msg || "")}</div></form>`;
+}
+async function start() {
+  const {data:{session}} = await shop.auth.getSession();
+  if (!session) return loginScreen();
+  const {data:ok, error} = await shop.rpc("is_admin");
+  if (error || ok !== true) { await shop.auth.signOut(); return loginScreen("Ce compte n'est pas administrateur."); }
+  $("#nav").hidden = $("#out").hidden = false;
+  show(current);
+}
+document.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, isStore = f.id === "storeLogin";
+  const email = isStore ? f.u.value.toLowerCase().replace(/[^a-z0-9_]/g, "") + "@mamrys.com" : f.e.value.trim();
+  const {error} = await (isStore ? store : shop).auth.signInWithPassword({email, password:f.p.value});
+  if (error) return f.querySelector(".err").textContent = "Identifiant ou mot de passe incorrect.";
+  isStore ? show(current) : start();
+});
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-page],[data-open],#out");
+  if (!b) return;
+  if (b.id === "out") { await Promise.all([shop.auth.signOut(), store.auth.signOut()]); current = "Accueil"; return loginScreen(); }
+  if (b.dataset.page) return show(b.dataset.page);
+  const n = b.dataset.open;
+  $("#frame").innerHTML = `<iframe src="${URLS[n]}" title="${esc(n)}" allow="clipboard-write; microphone; camera"></iframe>`;
+});
+start();
+</script>
+</body>
+</html>
