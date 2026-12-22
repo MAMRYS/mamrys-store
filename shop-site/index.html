@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMRYS SHOP — Tout le monde y gagne</title>
+<meta name="description" content="MAMRYS SHOP : la boutique en ligne du Niger. Achète près de chez toi, vends tes produits, discute avec les vendeurs. Une création de Mamrys Company.">
+<link rel="icon" href="symbol.png">
+<style>
+:root{--navy:#1f336f;--blue:#2f5fd0;--blue2:#4f7be0;--sky:#eaf0fd;--ink:#1b2433;--mut:#6b7587;--line:#dde2ec;--bg:#f2f4f8;--or:#f08a24}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:9}
+.top .w{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;flex:none}
+.logo img{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px}
+.logo b{display:block;font-size:19px;letter-spacing:1.5px;line-height:1.1}
+.logo small{display:block;font-size:11.5px;opacity:.8}
+.srch{flex:1;display:flex;background:#fff;border-radius:12px;overflow:hidden;max-width:640px;margin:0 auto}
+.srch span{flex:1;padding:12px 16px;color:#8a93a6;font-size:15px}
+.srch a{background:var(--or);color:#fff;font-weight:700;padding:12px 20px;font-size:15px}
+.menu{display:flex;gap:6px;align-items:center;flex:none}
+.menu a{padding:9px 14px;border-radius:10px;font-weight:700;font-size:14.5px;opacity:.92}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.menu .go{background:#fff;color:var(--navy)}
+.hero{background:linear-gradient(120deg,#1f336f 0%,#2f4a9a 55%,#2f5fd0 100%);color:#fff;padding:64px 0 76px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:8px;font-weight:700;font-size:13.5px;margin-bottom:16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:700}
+h1 em{font-style:normal;color:#ffc46b}
+.hero p{font-size:18px;margin:18px 0 28px;max-width:540px;color:#dbe5ff}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid transparent}
+.b.or{background:var(--or);color:#fff}
+.b.or:hover{background:#d97708}
+.b.ln{border-color:rgba(255,255,255,.6);color:#fff}
+.b.ln:hover{background:rgba(255,255,255,.12)}
+.b.bl{background:var(--blue);color:#fff}
+.b.bo{border-color:var(--blue);color:var(--blue);background:#fff}
+.stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.stats div b{display:block;font-size:26px;color:#ffc46b}
+.stats div span{font-size:13.5px;color:#cbd8ff}
+.card3{background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(8,18,50,.35);transform:rotate(2deg)}
+.card3 .row{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg);margin-top:10px}
+.card3 .th{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-size:26px}
+.card3 b{display:block;font-size:15px}.card3 small{color:var(--mut);font-size:12.5px}
+.card3 .pr{margin-left:auto;font-weight:800;color:var(--blue)}
+.card3 h4{font-size:14px;color:var(--mut);font-weight:700}
+section{padding:64px 0}
+h2{font-family:Georgia,serif;font-size:clamp(26px,3.5vw,36px);text-align:center;font-weight:700;color:var(--navy)}
+.sub{text-align:center;color:var(--mut);max-width:640px;margin:10px auto 36px;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 10px;text-align:center;font-weight:700;font-size:14.5px}
+.cat i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:var(--sky);font-style:normal;font-size:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pn{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.pn.v{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn h3{font-family:Georgia,serif;font-size:24px;margin-bottom:6px}
+.pn ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:11px}
+.pn li{padding-left:28px;position:relative;font-size:15.5px}
+.pn li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:800;font-size:12px;display:grid;place-items:center;line-height:20px}
+.pn.v li:before{background:rgba(255,255,255,.16);color:#ffc46b}
+.pn .big{font-size:36px;font-weight:800;color:#ffc46b;margin:8px 0 0}
+.pn .big small{font-size:15px;font-weight:600;color:#cbd8ff}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.f i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--sky);font-style:normal;font-size:24px;margin-bottom:12px}
+.f h3{font-size:17px;margin-bottom:5px;color:var(--navy)}
+.f p{color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.st{text-align:center;padding:6px}
+.st:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:19px;margin:0 auto 12px}
+.st b{display:block;color:var(--navy);margin-bottom:4px}
+.st span{color:var(--mut);font-size:15px}
+.alt{background:#fff}
+.dl{background:linear-gradient(120deg,#1f336f,#2f5fd0);color:#fff;border-radius:26px;padding:48px 28px;text-align:center}
+.dl h2{color:#fff}.dl p{color:#dbe5ff;max-width:560px;margin:10px auto 26px}
+.dl .cta{justify-content:center}
+footer{background:var(--navy);color:#cbd8ff;padding:34px 0;font-size:14.5px;text-align:center}
+footer b{color:#fff}
+@media(max-width:900px){.hero .w,.two{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.srch,.menu a:not(.go){display:none}.card3{transform:none}.hero{padding:40px 0 54px}.top .w{gap:10px}.srch{display:none}.menu{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+  <a class="logo" href="#"><img src="symbol.png" alt=""><span><b>MAMRYS SHOP</b><small>Tout le monde y gagne</small></span></a>
+  <div class="srch"><span>Rechercher un produit…</span><a href="app/">Chercher</a></div>
+  <div class="menu"><a href="#vendre">Vendre</a><a href="#pourquoi">Avantages</a><a href="#telecharger">Application</a><a class="go" href="app/">Ouvrir la boutique</a></div>
+</div></div>
+
+<div class="hero"><div class="w">
+  <div>
+    <span class="tag">Le marketplace du Niger · Une création de Mamrys Company</span>
+    <h1>Achète près de chez toi. <em>Vends</em> à tout le monde.</h1>
+    <p>Découvre des produits de vendeurs de ta ville, discute avec eux, passe commande et suis ta livraison. Tu es commerçant ? Ouvre ta boutique en quelques minutes.</p>
+    <div class="cta"><a class="b or" href="app/">Ouvrir la boutique</a><a class="b ln" href="#vendre">Devenir vendeur</a></div>
+    <div class="stats"><div><b>0 commission</b><span>sur tes ventes</span></div><div><b>3 jours</b><span>d'essai vendeur</span></div><div><b>Paiement direct</b><span>client → vendeur</span></div></div>
+  </div>
+  <div class="card3">
+    <h4>NOUVEAUX PRODUITS · EXEMPLES</h4>
+    <div class="row"><div class="th" style="background:#dfe9ff">📱</div><div><b>Téléphone Android</b><small>Niamey · Vendeur vérifié</small></div><span class="pr">85 000 F</span></div>
+    <div class="row"><div class="th" style="background:#ffe9d1">👗</div><div><b>Robe en wax</b><small>Niamey · Mode Femme</small></div><span class="pr">15 000 F</span></div>
+    <div class="row"><div class="th" style="background:#fff3c9">☀️</div><div><b>Panneau solaire</b><small>Maradi · Énergie</small></div><span class="pr">45 000 F</span></div>
+    <div class="row"><div class="th" style="background:#efe3ff">💻</div><div><b>Ordinateur portable</b><small>Zinder · Vendeur vérifié</small></div><span class="pr">240 000 F</span></div>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <h2>Tout ce que tu cherches, au même endroit</h2>
+  <p class="sub">Parcours les catégories et trouve le bon produit auprès des vendeurs de ton pays.</p>
+  <div class="cats">
+    <a class="cat" href="app/"><i>📱</i>Téléphones & Tablettes</a><a class="cat" href="app/"><i>💻</i>Informatique</a><a class="cat" href="app/"><i>🎮</i>Gaming</a>
+    <a class="cat" href="app/"><i>📺</i>TV, Audio & Vidéo</a><a class="cat" href="app/"><i>👗</i>Mode Femme</a><a class="cat" href="app/"><i>👔</i>Mode Homme</a>
+    <a class="cat" href="app/"><i>💄</i>Beauté</a><a class="cat" href="app/"><i>🛋️</i>Maison & Mobilier</a><a class="cat" href="app/"><i>🍳</i>Cuisine & Électroménager</a>
+    <a class="cat" href="app/"><i>☀️</i>Énergie & Solaire</a><a class="cat" href="app/"><i>🚗</i>Véhicules</a><a class="cat" href="app/"><i>🏍️</i>Motos</a>
+  </div>
+</div></section>
+
+<section class="alt" id="pourquoi"><div class="w">
+  <h2>Pourquoi MAMRYS SHOP</h2>
+  <p class="sub">Une boutique simple, claire et sûre, pensée pour le commerce au Niger.</p>
+  <div class="feat">
+    <div class="f"><i>💬</i><h3>Messagerie intégrée</h3><p>Discute avec le vendeur avant d'acheter, comme sur WhatsApp, sans limite.</p></div>
+    <div class="f"><i>✅</i><h3>Vendeurs vérifiés</h3><p>Le badge « vendeur vérifié » t'aide à acheter en confiance.</p></div>
+    <div class="f"><i>⭐</i><h3>Avis et notes</h3><p>Lis les avis des autres clients et note tes achats.</p></div>
+    <div class="f"><i>📦</i><h3>Suivi de commande</h3><p>Suis chaque étape : confirmée, en préparation, livrée.</p></div>
+    <div class="f"><i>🤝</i><h3>Paiement direct</h3><p>Tu paies le vendeur directement, à ta manière. Aucun paiement en ligne obligatoire.</p></div>
+    <div class="f"><i>🔔</i><h3>Notifications</h3><p>Sois prévenu quand une commande ou un message arrive.</p></div>
+  </div>
+</div></section>
+
+<section id="vendre"><div class="w">
+  <h2>Tu vends ? Ouvre ta boutique</h2>
+  <p class="sub">Un tableau de bord professionnel pour suivre tes ventes, tes commandes et tes clients.</p>
+  <div class="two">
+    <div class="pn"><h3>Pour les clients</h3><p style="color:var(--mut)">Acheter est gratuit.</p>
+      <ul><li>Compte gratuit</li><li>Recherche et catégories avec photos</li><li>Panier, commandes et suivi</li><li>Messagerie avec les vendeurs</li></ul>
+      <a class="b bo" href="app/">Commencer à acheter</a></div>
+    <div class="pn v"><h3>Pour les vendeurs</h3><div class="big">5 000 FCFA <small>/ mois · 3 jours d'essai</small></div>
+      <ul><li>Publie tes produits avec photos</li><li>Tableau de bord avec courbe des ventes</li><li>Gère tes commandes et tes messages</li><li>Aucune commission sur tes ventes</li><li>Badge vendeur vérifié</li></ul>
+      <a class="b or" href="app/">Ouvrir ma boutique</a></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2>Comment ça marche</h2>
+  <p class="sub">Quatre étapes pour commencer.</p>
+  <div class="steps">
+    <div class="st"><b>Crée ton compte</b><span>Gratuit, en une minute.</span></div>
+    <div class="st"><b>Choisis ou publie</b><span>Trouve un produit, ou ajoute le tien.</span></div>
+    <div class="st"><b>Discute et commande</b><span>Parle au vendeur et passe commande.</span></div>
+    <div class="st"><b>Reçois et note</b><span>Suis la livraison puis donne ton avis.</span></div>
+  </div>
+</div></section>
+
+<section id="telecharger"><div class="w"><div class="dl">
+  <h2>MAMRYS SHOP sur ton téléphone</h2>
+  <p>Utilise la boutique sur ordinateur, ou installe l'application Android depuis Mamrys Store. Ton compte est le même partout.</p>
+  <div class="cta"><a class="b or" href="app/">Ouvrir sur ordinateur</a><a class="b ln" href="https://mamrys-store.mamrysmsk.workers.dev/" rel="noopener">Télécharger sur Mamrys Store</a></div>
+</div></div></section>
+
+<footer><div class="w"><b>MAMRYS SHOP</b> · Tout le monde y gagne<br>Une création de Mamrys Company · AL-FARID MANSIR RABIOU MOHAMED, CEO / PDG de MAMRYS COMPANY<br>Niamey, Niger</div></footer>
+</body>
+</html>
