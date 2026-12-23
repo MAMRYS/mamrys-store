@@ -82,13 +82,24 @@ h2{font-family:Georgia,serif;font-size:clamp(26px,3.5vw,36px);text-align:center;
 footer{background:var(--navy);color:#cbd8ff;padding:34px 0;font-size:14.5px;text-align:center}
 footer b{color:#fff}
 @media(max-width:900px){.hero .w,.two{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.srch,.menu a:not(.go){display:none}.card3{transform:none}.hero{padding:40px 0 54px}.top .w{gap:10px}.srch{display:none}.menu{margin-left:auto}}
+/* Ordinateur : menu à gauche */
+@media(min-width:800px){
+body{padding-left:230px}
+.top{position:fixed;top:0;bottom:0;left:0;width:230px;overflow-y:auto}
+.top .w{flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;gap:22px;padding:22px 14px}
+.srch{display:none}
+.menu{flex-direction:column;align-items:stretch;margin:0}
+.menu a,.menu a:not(.go){display:block;padding:12px 14px}
+.menu .go{text-align:center;margin-top:10px}
+}
+@media(min-width:800px) and (max-width:1130px){.hero .w,.two{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.feat,.steps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="top"><div class="w">
   <a class="logo" href="#"><img src="symbol.png" alt=""><span><b>MAMRYS SHOP</b><small>Tout le monde y gagne</small></span></a>
   <div class="srch"><span>Rechercher un produit…</span><a href="app/">Chercher</a></div>
-  <div class="menu"><a href="#vendre">Vendre</a><a href="#pourquoi">Avantages</a><a href="#telecharger">Application</a><a class="go" href="app/">Ouvrir la boutique</a></div>
+  <div class="menu"><a href="#">Accueil</a><a href="#vendre">Vendre</a><a href="#pourquoi">Avantages</a><a href="#telecharger">Application</a><a class="go" href="app/">Ouvrir la boutique</a></div>
 </div></div>
 
 <div class="hero"><div class="w">
