@@ -1,0 +1,12 @@
+/* Ordinateur : menu à gauche, comme Dravex AI */
+@media(min-width:1000px){
+  :root{--side:248px}
+  .app-shell{padding-left:var(--side);padding-bottom:0}
+  .bottom-nav{top:0;bottom:0;left:0;right:auto;width:var(--side);display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:22px 14px;border-top:0;border-right:1px solid var(--line);background:var(--panel);box-shadow:none;overflow-y:auto}
+  .bottom-nav::before{content:"MAMRYS SHOP";display:block;flex:none;padding-top:64px;margin-bottom:14px;background:url(../icon-192.png) 16px 0/54px 54px no-repeat;padding-left:16px;font-weight:800;font-size:18px;letter-spacing:1px;color:var(--white)}
+  .bottom-nav .nav-item{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:10px 16px;border-radius:14px;font-size:15.5px}
+  .bottom-nav .nav-item:hover{background:var(--panel-raised)}
+  .bottom-nav .nav-item[aria-current=page]{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+  .bottom-nav .nav-icon{width:24px;height:24px;background:transparent!important;transform:none!important}
+  .site-header .brand{visibility:hidden}
+}

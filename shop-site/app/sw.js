@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamrys-app-shell-v2';
+const CACHE_NAME = 'mamrys-app-shell-v3';
 const scopeUrl = new URL('./', self.registration.scope);
 
 self.addEventListener('install', (event) => {
