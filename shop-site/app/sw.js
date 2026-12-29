@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamrys-app-shell-v4';
+const CACHE_NAME = 'mamrys-app-shell-v5';
 const scopeUrl = new URL('./', self.registration.scope);
 
 self.addEventListener('install', (event) => {
@@ -42,14 +42,17 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scopeUrl.origin || !url.pathname.startsWith(scopeUrl.pathname)) return;
+  // Réseau d'abord : la nouvelle version s'affiche tout de suite ; le cache sert sans internet.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-    if (cached) return cached;
-    if (request.mode === 'navigate') {
-      const shell = await cache.match(scopeUrl);
-      if (shell) return shell;
+    try {
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+      return response;
+    } catch (error) {
+      const cached = await cache.match(request) || (request.mode === 'navigate' && await cache.match(scopeUrl));
+      if (cached) return cached;
+      throw error;
     }
-    return fetch(request);
   })());
 });
