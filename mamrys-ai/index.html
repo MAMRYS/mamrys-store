@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Mamrys AI</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#f5f8ff;--side:#ffffffcc;--card:#fff;--text:#0b1437;--sub:#5d6890;--line:#dde5f6;--code:#eef3fd;--grad:linear-gradient(135deg,#0a1a5c,#0b6fe0 55%,#12e0e8);--glow:#2fb6f533;color-scheme:light}
+:root[data-theme=dark]{--bg:#060b22;--side:#0a1030cc;--card:#101944;--text:#eaf0ff;--sub:#93a0cc;--line:#1f2a5e;--code:#0a1134;--glow:#12e0e82b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 75% -10%,var(--glow),transparent),var(--bg);color:var(--text);height:100dvh;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2fb6f5;outline-offset:2px}
+.grad{background:var(--grad);color:#fff}
+.word{background:linear-gradient(90deg,#0b6fe0,#10c4d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#auth{height:100%;display:grid;place-items:center;padding:20px;overflow:auto}
+#auth form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px var(--glow)}
+#auth img{width:96px;margin:auto}
+.field{border:1px solid var(--line);background:transparent;border-radius:14px;padding:12px 16px;width:100%}
+.big{border-radius:30px;padding:13px;font-weight:700}
+.err{color:#e5484d;font-size:14px}
+.sub{color:var(--sub);font-size:13px}
+#app{height:100%;display:flex}
+aside{width:290px;flex:none;display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--side);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.brand img{width:36px}
+#list{flex:1;overflow:auto}
+.item{display:flex;align-items:center;border-radius:12px}
+.item.on,.item:hover{background:var(--glow)}
+.item>button:first-child{flex:1;text-align:left;padding:8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .op{padding:4px 7px;color:var(--sub)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;gap:10px}
+#menu{display:none;font-size:22px}
+#feed{flex:1;overflow:auto;padding:10px 18px}
+.col{max-width:780px;margin:auto}
+.u{display:flex;flex-direction:column;align-items:flex-end;margin:18px 0}
+.u .b{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 4px 20px;padding:10px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.u img,.a>img{max-width:min(100%,420px);border-radius:16px}
+.a{margin:22px 0;padding-left:42px;position:relative;overflow-wrap:anywhere}
+.a::before{content:"";position:absolute;left:0;top:0;width:30px;height:30px;background:url(logo.png) center/contain}
+.a.live::before{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.a.live::before{animation:none}}
+.md>*{margin:0 0 10px}
+.md ul,.md ol{padding-left:22px}
+.md pre{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:34px 14px 14px;overflow:auto;position:relative;font-size:14px}
+.md pre button{position:absolute;top:6px;right:8px;font-size:12px;color:var(--sub)}
+.md code{background:var(--code);border-radius:5px;padding:1px 4px}
+.md pre code{padding:0}
+.md table{border-collapse:collapse;display:block;overflow:auto}
+.md td,.md th{border:1px solid var(--line);padding:6px 12px}
+.md a{color:#1496e8}
+.tools{display:flex;gap:2px;flex-wrap:wrap}
+.tools button{font-size:13px;color:var(--sub);padding:3px 8px;border-radius:8px}
+.tools button:hover,.tools button.on{background:var(--glow);color:var(--text)}
+#hello{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+#hello img{width:110px;filter:drop-shadow(0 12px 30px #0b6fe066)}
+#hello h1{font-size:clamp(26px,4vw,40px);line-height:1.2}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(560px,100%)}
+.ideas button{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left}
+.ideas button:hover{border-color:#2fb6f5}
+footer{padding:0 18px 8px;text-align:center}
+#box{max-width:780px;margin:auto;background:var(--card);border-radius:28px;border:1px solid var(--line);box-shadow:0 8px 36px var(--glow);padding:8px}
+#box:focus-within{border-color:#2fb6f5}
+#chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px}
+#chips button{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+#row{display:flex;align-items:flex-end;gap:4px}
+#in{flex:1;min-width:0;border:0;outline:0;background:transparent;resize:none;max-height:180px;padding:8px}
+.ic{width:40px;height:40px;flex:none;border-radius:50%;font-size:19px}
+.ic.on{background:var(--glow)}
+dialog{margin:auto;width:min(440px,92vw);border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);padding:24px}
+dialog::backdrop{background:#0008}
+dialog>*{margin-bottom:12px}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;z-index:5;background:var(--card);transform:translateX(-100%);visibility:hidden}aside.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0008}#menu{display:block}.ideas{grid-template-columns:1fr}.a{padding-left:0;padding-top:38px}}
+</style>
+</head>
+<body>
+<div id="auth" hidden>
+  <form id="af">
+    <img src="logo.png" alt="Logo Mamrys AI">
+    <h1 class="word">Mamrys AI</h1>
+    <p class="sub">Ton compte Mamrys (le même que Mamrys Store)</p>
+    <input class="field" id="name" placeholder="Nom d'utilisateur" autocomplete="username" required>
+    <input class="field" id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <p class="err" id="aerr" role="alert"></p>
+    <button class="big grad" id="ago">Se connecter</button>
+    <button type="button" id="swap">Créer un compte</button>
+    <p class="sub">Une création de Mamrys Company</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand"><img src="logo.png" alt=""><span class="word">Mamrys AI</span></div>
+    <button class="big grad" id="new">＋ Nouvelle conversation</button>
+    <input class="field" id="search" placeholder="Rechercher" aria-label="Rechercher">
+    <div id="list"></div>
+    <button class="field" id="opts"></button>
+  </aside>
+  <main id="main">
+    <header>
+      <button id="menu" aria-label="Menu">☰</button>
+      <b id="title"></b>
+      <button id="theme" aria-label="Changer le thème">◐</button>
+    </header>
+    <div id="feed"></div>
+    <footer>
+      <div id="box">
+        <div id="chips"></div>
+        <div id="row">
+          <button class="ic" id="add" title="Ajouter une photo ou un fichier" aria-label="Ajouter un fichier">＋</button>
+          <button class="ic" id="draw" title="Créer une image" aria-label="Créer une image">🎨</button>
+          <textarea id="in" rows="1" placeholder="Message à Mamrys AI" aria-label="Message"></textarea>
+          <button class="ic" id="mic" title="Message vocal" aria-label="Micro">🎤</button>
+          <button class="ic grad" id="send" aria-label="Envoyer">↑</button>
+        </div>
+      </div>
+      <p class="sub">Mamrys AI peut se tromper. © 2026 Mamrys Company</p>
+      <input type="file" id="file" hidden multiple accept="image/*,text/*,.json,.js,.ts,.py,.md,.csv,.html,.css">
+    </footer>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <h2>Paramètres</h2>
+  <p id="who"></p>
+  <label class="sub" for="inst">Comment Mamrys AI doit te répondre ?</label>
+  <textarea class="field" id="inst" rows="4"></textarea>
+  <p class="sub">Mamrys AI appartient à Mamrys Company. © 2026 Mamrys Company</p>
+  <button class="field" id="wipe">Supprimer toutes les conversations</button>
+  <button class="field" id="out">Se déconnecter</button>
+  <form method="dialog"><button class="big grad" style="width:100%">Fermer</button></form>
+</dialog>
+
+<script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
+<script>
+const URL_SB = 'https://ltsevmftlzuxhjbtroia.supabase.co';
+const KEY = 'sb_publishable_YkyS5odkLYhAvnY9w30rZA_yQk0X9zo'; // clé publique
+const AI = 'https://mamrys-worker.mamrysmsk.workers.dev/ai';
+const SYSTEM = "Tu es Mamrys AI, l'assistant créé et possédé par Mamrys Company. Tu réponds dans la langue de la personne, clairement et honnêtement. Tu utilises le Markdown quand c'est utile. Si tu ne sais pas, dis-le.";
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v, (x, y) => (x === 'data' ? undefined : y))); } catch {} };
+
+let session = load('mamrys_ai_session', null), chats = [], cur = null, att = [], busy = null, creating = false, imageMode = false, recorder = null;
+const images = new Map(); // images créées : gardées le temps de la visite
+
+/* ---------- compte ---------- */
+async function auth(path, body) {
+  const r = await fetch(URL_SB + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.msg || d.error_description || d.message || 'Erreur');
+  return d;
+}
+function keep(d) {
+  session = { access: d.access_token, refresh: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, id: d.user.id, name: d.user.email.split('@')[0] };
+  save('mamrys_ai_session', session);
+}
+async function headers(extra) {
+  if (Date.now() > session.exp - 60000) keep(await auth('token?grant_type=refresh_token', { refresh_token: session.refresh }));
+  return { ...extra, Authorization: 'Bearer ' + session.access };
+}
+$('#af').onsubmit = async (e) => {
+  e.preventDefault();
+  const n = $('#name').value.toLowerCase().trim().replace(/[^a-z0-9_]/g, ''), password = $('#pass').value, email = n + '@mamrys.com';
+  $('#aerr').textContent = '';
+  if (creating && (n.length < 3 || password.length < 6)) return ($('#aerr').textContent = 'Nom : 3 caractères minimum. Mot de passe : 6 minimum.');
+  $('#ago').disabled = true;
+  try {
+    let d = creating ? await auth('signup', { email, password, data: { account_type: 'user' } }) : null;
+    if (!d?.access_token) d = await auth('token?grant_type=password', { email, password });
+    keep(d); $('#pass').value = ''; start();
+  } catch (x) {
+    $('#aerr').textContent = /invalid login/i.test(x.message) ? 'Nom ou mot de passe incorrect.' : /already/i.test(x.message) ? 'Ce nom est déjà pris.' : x.message;
+  }
+  $('#ago').disabled = false;
+};
+$('#swap').onclick = () => { creating = !creating; $('#ago').textContent = creating ? 'Créer le compte' : 'Se connecter'; $('#swap').textContent = creating ? "J'ai déjà un compte" : 'Créer un compte'; $('#aerr').textContent = ''; };
+
+function start() {
+  $('#auth').hidden = !!session; $('#app').hidden = !session;
+  if (!session) return;
+  chats = load('mamrys_ai_chats_' + session.id, []); cur = null;
+  $('#opts').textContent = '⚙️ ' + session.name;
+  drawList(); drawFeed();
+}
+const persist = () => session && save('mamrys_ai_chats_' + session.id, chats);
+const chat = () => chats.find((c) => c.id === cur);
+
+/* ---------- affichage ---------- */
+function drawList() {
+  const q = $('#search').value.toLowerCase();
+  $('#list').replaceChildren(...chats.filter((c) => !q || c.title.toLowerCase().includes(q) || c.msgs.some((m) => m.text.toLowerCase().includes(q))).sort((a, b) => b.at - a.at).map((c) =>
+    el('div', { className: 'item' + (c.id === cur ? ' on' : '') },
+      el('button', { textContent: c.title, onclick: () => { if (busy) return; cur = c.id; $('#side').classList.remove('open'); drawList(); drawFeed(); } }),
+      el('button', { className: 'op', textContent: '✎', ariaLabel: 'Renommer', onclick: () => { const t = prompt('Nouveau nom', c.title)?.trim(); if (t) { c.title = t; persist(); drawList(); drawFeed(); } } }),
+      el('button', { className: 'op', textContent: '🗑', ariaLabel: 'Supprimer', onclick: () => { if (busy || !confirm('Supprimer cette conversation ?')) return; chats = chats.filter((x) => x !== c); if (cur === c.id) cur = null; persist(); drawList(); drawFeed(); } }))));
+}
+function markdown(node, text) {
+  if (window.marked && window.DOMPurify) {
+    node.innerHTML = DOMPurify.sanitize(marked.parse(text), { FORBID_TAGS: ['img', 'style', 'form', 'input'] });
+    node.querySelectorAll('a').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+    node.querySelectorAll('pre').forEach((p) => { const code = p.textContent; p.append(el('button', { textContent: 'Copier', onclick: () => navigator.clipboard.writeText(code) })); });
+  } else node.textContent = text;
+}
+function answerNode(m, i, c) {
+  const live = busy && i === c.msgs.length - 1;
+  const body = el('div', { className: 'md' });
+  if (m.text) markdown(body, m.text); else body.textContent = live ? (m.isImage ? "Création de l'image…" : 'Réflexion…') : m.isImage && images.has(m.id) ? '' : m.isImage ? "Image non gardée. Touche « Réessayer » pour la refaire." : 'Réponse arrêtée.';
+  const box = el('div', { className: 'a' + (live ? ' live' : '') }, body);
+  if (images.has(m.id)) box.append(el('img', { src: images.get(m.id), alt: 'Image créée' }), el('br'), el('a', { href: images.get(m.id), download: 'mamrys-ai.jpg', textContent: "Télécharger l'image" }));
+  if (!live) {
+    const tools = el('div', { className: 'tools' });
+    const tool = (t, f, on) => tools.append(el('button', { textContent: t, onclick: f, className: on ? 'on' : '' }));
+    if (!m.isImage) {
+      tool('Copier', () => navigator.clipboard.writeText(m.text));
+      tool('Lire', () => { const s = speechSynthesis; if (s.speaking) return s.cancel(); const u = new SpeechSynthesisUtterance(m.text.replace(/[*#`|>_]/g, '')); u.lang = 'fr-FR'; s.speak(u); });
+      tool('👍', () => { m.vote = m.vote === 1 ? 0 : 1; persist(); drawFeed(true); }, m.vote === 1);
+      tool('👎', () => { m.vote = m.vote === -1 ? 0 : -1; persist(); drawFeed(true); }, m.vote === -1);
+    }
+    if (!busy && i === c.msgs.length - 1) tool('Réessayer', () => answer(c, c.msgs.slice(0, i), m.isImage));
+    box.append(tools);
+  }
+  return box;
+}
+function userNode(m, i, c) {
+  const box = el('div', { className: 'u' });
+  (m.att || []).forEach((a) => box.append(a.data ? el('img', { src: a.data, alt: a.name }) : el('span', { className: 'sub', textContent: '📎 ' + a.name })));
+  if (m.text) box.append(el('div', { className: 'b', textContent: m.text }));
+  if (!busy) box.append(el('div', { className: 'tools' },
+    el('button', { textContent: 'Copier', onclick: () => navigator.clipboard.writeText(m.text) }),
+    el('button', { textContent: 'Modifier', onclick: () => { $('#in').value = m.text; att = (m.att || []).filter((a) => a.data || a.content); c.msgs = c.msgs.slice(0, i); persist(); drawChips(); drawFeed(); $('#in').focus(); } })));
+  return box;
+}
+function drawFeed(keepScroll) {
+  const c = chat(), f = $('#feed'), top = f.scrollTop;
+  $('#title').textContent = c ? c.title : '';
+  $('#send').textContent = busy ? '■' : '↑'; $('#send').ariaLabel = busy ? 'Arrêter' : 'Envoyer';
+  if (!c || !c.msgs.length) {
+    const ideas = ['Explique-moi simplement un sujet', 'Aide-moi à écrire un message', 'Donne-moi des idées pour mon projet', 'Aide-moi à coder'];
+    return f.replaceChildren(el('div', { id: 'hello' }, el('img', { src: 'logo.png', alt: '' }),
+      el('h1', {}, 'Bonjour ', el('span', { className: 'word', textContent: session.name })), el('p', { className: 'sub', textContent: "Comment puis-je t'aider ?" }),
+      el('div', { className: 'ideas' }, ...ideas.map((t) => el('button', { textContent: t, onclick: () => { $('#in').value = t + ' : '; $('#in').focus(); } })))));
+  }
+  f.replaceChildren(el('div', { className: 'col' }, ...c.msgs.map((m, i) => (m.role === 'user' ? userNode : answerNode)(m, i, c))));
+  f.scrollTop = keepScroll ? top : f.scrollHeight;
+}
+
+/* ---------- IA ---------- */
+function toApi(m) {
+  let body = m.text || '';
+  const pics = [];
+  for (const a of m.att || []) {
+    if (a.data) pics.push({ type: 'image_url', image_url: { url: a.data } });
+    if (a.content) body += `\n\nFichier « ${a.name} » :\n${a.content}`;
+  }
+  if (m.isImage) body = '[Image créée]';
+  return { role: m.role, content: pics.length ? [{ type: 'text', text: body || 'Décris cette image.' }, ...pics] : body };
+}
+const fail = (s) => new Error(s === 401 ? 'Ta connexion a expiré. Reconnecte-toi.' : s === 429 ? 'Trop de demandes. Réessaie dans quelques secondes.' : 'Mamrys AI ne répond pas pour le moment (code ' + s + ').');
+async function answer(c, history, asImage) {
+  const m = { id: uid(), role: 'assistant', text: '', isImage: asImage };
+  c.msgs = [...history, m]; c.at = Date.now();
+  const ctl = (busy = new AbortController());
+  drawList(); drawFeed();
+  try {
+    if (asImage) {
+      const p = history.at(-1).text;
+      const r = await fetch(`${AI}/image/${encodeURIComponent(p)}?model=flux&width=1024&height=1024&seed=${Math.floor(Math.random() * 1e6)}`, { headers: await headers(), signal: ctl.signal });
+      if (!r.ok) throw fail(r.status);
+      images.set(m.id, URL.createObjectURL(await r.blob()));
+    } else {
+      const sys = SYSTEM + ` Date : ${new Date().toLocaleDateString('fr-FR')}.` + (load('mamrys_ai_inst', '') ? `\nPréférences de la personne : ${load('mamrys_ai_inst', '')}` : '');
+      const r = await fetch(AI + '/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: await headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ model: 'openai', stream: true, messages: [{ role: 'system', content: sys }, ...history.filter((x) => !x.error).slice(-20).map(toApi)] }) });
+      if (!r.ok) throw fail(r.status);
+      if (!(r.headers.get('content-type') || '').includes('event-stream')) m.text = (await r.json()).choices?.[0]?.message?.content || '';
+      else {
+        const reader = r.body.getReader(), dec = new TextDecoder();
+        let buf = '';
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const lines = buf.split('\n'); buf = lines.pop();
+          for (const l of lines) {
+            if (!l.startsWith('data:')) continue;
+            try { m.text += JSON.parse(l.slice(5)).choices?.[0]?.delta?.content || ''; } catch {}
+          }
+          const f = $('#feed'), bottom = f.scrollHeight - f.scrollTop - f.clientHeight < 90;
+          drawFeed(true); if (bottom) f.scrollTop = f.scrollHeight;
+        }
+      }
+    }
+  } catch (e) {
+    if (!ctl.signal.aborted) { m.error = true; m.text ||= '⚠️ ' + (e instanceof TypeError ? 'Pas de connexion internet.' : e.message); }
+  }
+  busy = null; persist();
+  if (session) drawFeed(true);
+}
+function send() {
+  if (busy) return busy.abort();
+  const text = $('#in').value.trim();
+  if (!text && !att.length) return;
+  if (imageMode && !text) return;
+  let c = chat();
+  if (!c) { c = { id: uid(), title: (text || att[0].name).slice(0, 40), at: Date.now(), msgs: [] }; chats.push(c); cur = c.id; }
+  const m = { id: uid(), role: 'user', text, att }, asImage = imageMode;
+  att = []; $('#in').value = ''; grow(); setImage(false); drawChips();
+  answer(c, [...c.msgs, m], asImage);
+}
+
+/* ---------- saisie ---------- */
+const grow = () => { const i = $('#in'); i.style.height = 'auto'; i.style.height = i.scrollHeight + 'px'; };
+function drawChips() {
+  $('#chips').replaceChildren(...att.map((a) => el('button', { textContent: '📎 ' + a.name + ' ✕', onclick: () => { att = att.filter((x) => x !== a); drawChips(); } })),
+    ...(imageMode ? [el('button', { textContent: '🎨 Créer une image ✕', onclick: () => setImage(false) })] : []));
+}
+function setImage(v) { imageMode = v; $('#draw').classList.toggle('on', v); $('#in').placeholder = v ? "Décris l'image" : 'Message à Mamrys AI'; drawChips(); }
+const read = (f, how) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r[how](f); });
+$('#file').onchange = async (e) => {
+  for (const f of e.target.files) {
+    if (f.size > 8 * 1048576) { alert(f.name + ' est trop lourd (8 Mo maximum).'); continue; }
+    att.push(f.type.startsWith('image/') ? { name: f.name, data: await read(f, 'readAsDataURL') } : { name: f.name, content: (await read(f, 'readAsText')).slice(0, 20000) });
+  }
+  e.target.value = ''; drawChips();
+};
+$('#mic').onclick = async () => {
+  if (recorder) return recorder.stop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => parts.push(e.data);
+    recorder.onstop = async () => {
+      const type = recorder.mimeType; recorder = null; stream.getTracks().forEach((t) => t.stop());
+      $('#mic').classList.remove('on'); $('#mic').textContent = '⏳';
+      try {
+        let done = false;
+        for (const model of ['scribe', 'whisper-large-v3']) {
+          const fd = new FormData();
+          fd.append('file', new Blob(parts, { type }), type.includes('mp4') ? 'voix.mp4' : 'voix.webm'); fd.append('model', model);
+          const r = await fetch(AI + '/v1/audio/transcriptions', { method: 'POST', headers: await headers(), body: fd });
+          if (r.ok) { $('#in').value += ((await r.json()).text || '').trim(); grow(); done = true; break; }
+        }
+        if (!done) throw 0;
+      } catch { alert("Je n'ai pas réussi à écouter. Réessaie."); }
+      $('#mic').textContent = '🎤';
+    };
+    recorder.start(); $('#mic').classList.add('on'); $('#mic').textContent = '■';
+  } catch { alert('Autorise le micro dans le navigateur.'); }
+};
+$('#in').oninput = grow;
+$('#in').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); } };
+$('#send').onclick = send;
+$('#add').onclick = () => $('#file').click();
+$('#draw').onclick = () => setImage(!imageMode);
+$('#new').onclick = () => { if (busy) return; cur = null; att = []; drawChips(); $('#side').classList.remove('open'); drawList(); drawFeed(); $('#in').focus(); };
+$('#search').oninput = drawList;
+$('#menu').onclick = () => $('#side').classList.toggle('open');
+$('#main').addEventListener('click', (e) => { if (!e.target.closest('#menu')) $('#side').classList.remove('open'); });
+const setTheme = (t) => { document.documentElement.dataset.theme = t; save('mamrys_ai_theme', t); };
+setTheme(load('mamrys_ai_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#opts').onclick = () => { $('#who').textContent = 'Compte : ' + session.name; $('#inst').value = load('mamrys_ai_inst', ''); $('#dlg').showModal(); };
+$('#inst').oninput = () => save('mamrys_ai_inst', $('#inst').value);
+$('#wipe').onclick = () => { if (busy || !confirm('Supprimer toutes les conversations ?')) return; chats = []; cur = null; persist(); drawList(); drawFeed(); $('#dlg').close(); };
+$('#out').onclick = () => { busy?.abort(); persist(); session = null; localStorage.removeItem('mamrys_ai_session'); images.clear(); $('#dlg').close(); start(); };
+start();
+</script>
+</body>
+</html>
